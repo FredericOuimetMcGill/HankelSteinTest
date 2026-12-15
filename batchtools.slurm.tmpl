@@ -1,0 +1,40 @@
+#!/bin/bash
+#SBATCH --job-name=<%= job.name %>
+#SBATCH --time=<%= resources$walltime %>
+#SBATCH --nodes=<%= resources$nodes %>
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=<%= resources$cpus_per_task %>
+#SBATCH --threads-per-core=1
+#SBATCH --mem=<%= resources$mem %>
+#SBATCH --output=%x_%j_%A_%a-result.txt
+#SBATCH --error=%x_%j_%A_%a-error.txt
+#SBATCH --exclusive
+#SBATCH --account=def-fouimet
+
+# The three-file study runs this file with bash inside the allocation.
+# In that path the directives above are comments. Slurm supplies a unique
+# rank on each host, and the batch shell has loaded R and set thread limits.
+set -eo pipefail
+if (( $# == 0 )); then
+    # Optional external batchtools use after brewing this template. The
+    # study's srun commands always supply a phase and skip this branch.
+    module load StdEnv/2023 r/4.3.1
+    export R_LIBS_USER="$HOME/R/x86_64-pc-linux-gnu-library/4.3"
+    export R_LIBS="$R_LIBS_USER"
+    export OMP_NUM_THREADS=1 OMP_THREAD_LIMIT=1 OPENBLAS_NUM_THREADS=1
+    export MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+    export RCPP_PARALLEL_NUM_THREADS=1
+    exec Rscript --vanilla -e 'batchtools::doJobCollection("<%= uri %>")'
+fi
+
+set -u
+[[ $# == 1 && ( $1 == benchmark || $1 == node ) ]] || exit 2
+cd -- "${SLURM_SUBMIT_DIR:?Missing submission directory}"
+rank=${SLURM_PROCID:?Missing Slurm rank}
+[[ $rank =~ ^([0-9]|1[0-9])$ && ${SLURM_LOCALID:-0} == 0 &&
+   ${SLURM_CPUS_PER_TASK:-0} == 64 ]] || exit 2
+printf '%s rank %s on %s with 64 CPUs.\n' "$1" "$rank" "$(hostname)"
+if [[ -r /proc/self/status ]]; then
+    grep '^Cpus_allowed_list:' /proc/self/status || true
+fi
+exec Rscript --vanilla simulations_Hankel_Stein.R "$1" production hs_ultimate "$rank" 64
