@@ -1,0 +1,125 @@
+"backend","check","error","tolerance","pass"
+"R","Rank-one Bessel identity, m = 1",2.60902410786912e-15,1e-10,TRUE
+"R","Rank-one Bessel identity, m = 2",1.38777878078145e-16,1e-10,TRUE
+"R","Rank-one Bessel identity, m = 3",2.22044604925031e-16,1e-10,TRUE
+"R","Direct monomials near shape cutoff, m = 2",2.32314167902814e-14,2e-10,TRUE
+"R","Taylor remainder bound, m = 2",1.34960221874203e-05,3.17940088298053e-05,TRUE
+"R","Euler derivative by finite differences, m = 2",1.78024261998644e-13,1e-09,TRUE
+"R","Direct monomials near shape cutoff, m = 3",1.12132525487141e-14,2e-10,TRUE
+"R","Taylor remainder bound, m = 3",1.48029848441034e-05,6.62644159463912e-05,TRUE
+"R","Euler derivative by finite differences, m = 3",7.93254351094674e-14,1e-09,TRUE
+"R","Quadrature under the standard Wishart, m = 2",3.33066907387547e-16,2e-10,TRUE
+"R","Matrix score covariance under quadrature, m = 2",1.66533453693773e-16,2e-10,TRUE
+"R","Weber product and raw Stein covariance, m = 2",2.22044604925031e-16,2e-10,TRUE
+"R","Quadrature under the standard Wishart, m = 3",8.88178419700125e-16,2e-10,TRUE
+"R","Matrix score covariance under quadrature, m = 3",1.98979721588444e-13,2e-10,TRUE
+"R","Weber product and raw Stein covariance, m = 3",1.10658270741082e-12,2e-10,TRUE
+"R","Mean of standardized observations m = 2",8.88178419700125e-16,1e-09,TRUE
+"R","Scale and precision m = 2",1.11022302462516e-16,1e-09,TRUE
+"R","Interior shape equation m = 2",4.44089209850063e-16,1e-09,TRUE
+"R","Profile statistic via LU m = 2",0,1e-09,TRUE
+"R","Direct likelihood maximization m = 2",1.82907982093639e-08,2e-06,TRUE
+"R","Fitted V-statistic identity m = 2",1.04083408558608e-17,1e-11,TRUE
+"R","Permutation of observations m = 2",0,1e-09,TRUE
+"R","Tighter series tolerance m = 2",4.76250983094673e-14,1e-09,TRUE
+"R","Whitening rotations m = 2",1.11022302462516e-15,1e-09,TRUE
+"R","Co-rotated finite-node statistic m = 2",3.67761376907083e-16,1e-09,TRUE
+"R","Congruence of precision m = 2",6.66133814775094e-16,1e-09,TRUE
+"R","All identical observations hit upper bound m = 2",0,0,TRUE
+"R","Extreme spread hits lower bound m = 2",0,0,TRUE
+"R","Nonsymmetric observation refused m = 2",0,0,TRUE
+"R","Indefinite observation refused m = 2",0,0,TRUE
+"R","Missing observation refused m = 2",0,0,TRUE
+"R","Mean of standardized observations m = 3",1.77635683940025e-15,1e-09,TRUE
+"R","Scale and precision m = 3",2.22044604925031e-16,1e-09,TRUE
+"R","Interior shape equation m = 3",4.44089209850063e-16,1e-09,TRUE
+"R","Profile statistic via LU m = 3",1.33226762955019e-15,1e-09,TRUE
+"R","Direct likelihood maximization m = 3",1.45131986428737e-08,2e-06,TRUE
+"R","Fitted V-statistic identity m = 3",1.73472347597681e-18,1e-11,TRUE
+"R","Permutation of observations m = 3",0,1e-09,TRUE
+"R","Tighter series tolerance m = 3",7.02563007770607e-17,1e-09,TRUE
+"R","Whitening rotations m = 3",6.66133814775094e-16,1e-09,TRUE
+"R","Co-rotated finite-node statistic m = 3",1.57859836313889e-16,1e-09,TRUE
+"R","Congruence of precision m = 3",1.55431223447522e-15,1e-09,TRUE
+"R","All identical observations hit upper bound m = 3",0,0,TRUE
+"R","Extreme spread hits lower bound m = 3",0,0,TRUE
+"R","Nonsymmetric observation refused m = 3",0,0,TRUE
+"R","Indefinite observation refused m = 3",0,0,TRUE
+"R","Missing observation refused m = 3",0,0,TRUE
+"R","Conservative tie handling in p-value",0,0,TRUE
+"R","Smallest bootstrap p-value",0,1e-14,TRUE
+"R","Largest bootstrap p-value",0,0,TRUE
+"R","Seeded bootstrap replicates agree",0,1e-14,TRUE
+"R","Bootstrap draws vary",0,0,TRUE
+"R","Rank from bootstrap vector",0,1e-14,TRUE
+"R","Direct bootstrap replay m 3",0,1e-10,TRUE
+"R","All ranks m 3",0,1e-12,TRUE
+"R","Laplace benchmark m 3",8.45677694538693e-18,1e-10,TRUE
+"R","Direct bootstrap replay m 2",0,1e-10,TRUE
+"R","All ranks m 2",0,1e-12,TRUE
+"R","Laplace benchmark m 2",6.61363325216158e-18,1e-10,TRUE
+"R","Direct bootstrap replay m 1",0,1e-10,TRUE
+"R","All ranks m 1",0,1e-12,TRUE
+"R","Laplace benchmark m 1",1.0842021724855e-17,1e-10,TRUE
+"C","Rank-one Bessel identity, m = 1",2.72004641033163e-15,1e-10,TRUE
+"C","Rank-one Bessel identity, m = 2",5.82867087928207e-16,1e-10,TRUE
+"C","Rank-one Bessel identity, m = 3",5.55111512312578e-16,1e-10,TRUE
+"C","Direct monomials near shape cutoff, m = 2",2.46191955710628e-14,2e-10,TRUE
+"C","Taylor remainder bound, m = 2",1.34960221888081e-05,3.17940088298053e-05,TRUE
+"C","Euler derivative by finite differences, m = 2",1.45827794284514e-13,1e-09,TRUE
+"C","Direct monomials near shape cutoff, m = 3",1.21569421196455e-14,2e-10,TRUE
+"C","Taylor remainder bound, m = 3",1.4802984843007e-05,6.62644159463912e-05,TRUE
+"C","Euler derivative by finite differences, m = 3",1.4477308241112e-13,1e-09,TRUE
+"C","Quadrature under the standard Wishart, m = 2",3.33066907387547e-16,2e-10,TRUE
+"C","Matrix score covariance under quadrature, m = 2",1.38777878078145e-16,2e-10,TRUE
+"C","Weber product and raw Stein covariance, m = 2",2.22044604925031e-16,2e-10,TRUE
+"C","Quadrature under the standard Wishart, m = 3",8.88178419700125e-16,2e-10,TRUE
+"C","Matrix score covariance under quadrature, m = 3",1.99035232739675e-13,2e-10,TRUE
+"C","Weber product and raw Stein covariance, m = 3",1.1065844421343e-12,2e-10,TRUE
+"C","Mean of standardized observations m = 2",8.88178419700125e-16,1e-09,TRUE
+"C","Scale and precision m = 2",1.11022302462516e-16,1e-09,TRUE
+"C","Interior shape equation m = 2",4.44089209850063e-16,1e-09,TRUE
+"C","Profile statistic via LU m = 2",0,1e-09,TRUE
+"C","Direct likelihood maximization m = 2",1.82907982093639e-08,2e-06,TRUE
+"C","Fitted V-statistic identity m = 2",3.46944695195361e-18,1e-11,TRUE
+"C","Permutation of observations m = 2",0,1e-09,TRUE
+"C","Tighter series tolerance m = 2",4.76216288625153e-14,1e-09,TRUE
+"C","Whitening rotations m = 2",1.11022302462516e-15,1e-09,TRUE
+"C","Co-rotated finite-node statistic m = 2",1.94289029309402e-16,1e-09,TRUE
+"C","Congruence of precision m = 2",6.66133814775094e-16,1e-09,TRUE
+"C","All identical observations hit upper bound m = 2",0,0,TRUE
+"C","Extreme spread hits lower bound m = 2",0,0,TRUE
+"C","Nonsymmetric observation refused m = 2",0,0,TRUE
+"C","Indefinite observation refused m = 2",0,0,TRUE
+"C","Missing observation refused m = 2",0,0,TRUE
+"C","Mean of standardized observations m = 3",1.77635683940025e-15,1e-09,TRUE
+"C","Scale and precision m = 3",2.22044604925031e-16,1e-09,TRUE
+"C","Interior shape equation m = 3",4.44089209850063e-16,1e-09,TRUE
+"C","Profile statistic via LU m = 3",1.33226762955019e-15,1e-09,TRUE
+"C","Direct likelihood maximization m = 3",1.45131986428737e-08,2e-06,TRUE
+"C","Fitted V-statistic identity m = 3",1.73472347597681e-18,1e-11,TRUE
+"C","Permutation of observations m = 3",0,1e-09,TRUE
+"C","Tighter series tolerance m = 3",7.02563007770607e-17,1e-09,TRUE
+"C","Whitening rotations m = 3",6.66133814775094e-16,1e-09,TRUE
+"C","Co-rotated finite-node statistic m = 3",1.81278603239576e-16,1e-09,TRUE
+"C","Congruence of precision m = 3",1.55431223447522e-15,1e-09,TRUE
+"C","All identical observations hit upper bound m = 3",0,0,TRUE
+"C","Extreme spread hits lower bound m = 3",0,0,TRUE
+"C","Nonsymmetric observation refused m = 3",0,0,TRUE
+"C","Indefinite observation refused m = 3",0,0,TRUE
+"C","Missing observation refused m = 3",0,0,TRUE
+"C","Conservative tie handling in p-value",0,0,TRUE
+"C","Smallest bootstrap p-value",0,1e-14,TRUE
+"C","Largest bootstrap p-value",0,0,TRUE
+"C","Seeded bootstrap replicates agree",0,1e-14,TRUE
+"C","Bootstrap draws vary",0,0,TRUE
+"C","Rank from bootstrap vector",0,1e-14,TRUE
+"C","Direct bootstrap replay m 3",0,1e-10,TRUE
+"C","All ranks m 3",0,1e-12,TRUE
+"C","Laplace benchmark m 3",8.45677694538693e-18,1e-10,TRUE
+"C","Direct bootstrap replay m 2",0,1e-10,TRUE
+"C","All ranks m 2",0,1e-12,TRUE
+"C","Laplace benchmark m 2",6.61363325216158e-18,1e-10,TRUE
+"C","Direct bootstrap replay m 1",0,1e-10,TRUE
+"C","All ranks m 1",0,1e-12,TRUE
+"C","Laplace benchmark m 1",1.0842021724855e-17,1e-10,TRUE

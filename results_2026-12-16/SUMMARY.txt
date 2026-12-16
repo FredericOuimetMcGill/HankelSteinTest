@@ -1,0 +1,90 @@
+HANKEL-STEIN   /   WISHART GOODNESS OF FIT
+PRODUCTION   /   COMPLETED
+Run hs_ultimate
+
+SIZE DISTORTION IN REGULAR CASES
+4,320,000 of 4,320,000 valid primary trials across 167 settings. Each uses B=999 bootstrap
+refits and L=256 nodes. 20 independent grids per setting.
+
+Recommendation
+Avoid a blanket recommendation. Inspect the affected settings in null_guide.csv before choosing
+a sample size and shape range. Review regular IDs 16. The rank data rule out a general claim of
+uniform p-values.
+
+False positives and p-values
+At 5%, 56/75 null settings met the 4-6% margin. The remaining counts were 3 liberal, 5
+conservative and 11 unresolved. By group, 37/42 regular matrix, 16/24 boundary or safeguard and
+3/9 scalar settings met the margin. All three margins held in 49/75 settings. The 1% and 10%
+bands are 0.5-1.5% and 8.5-11.5%. Intervals are pointwise and include variation across grids.
+Largest clear miss at 5% was 0.82% for ID 70 (m=1, n=10, alpha=2, scale I).
+The full discrete p-value screen flagged 70/75 complete null settings after Holm adjustment.
+Largest absolute CDF gap was 24.03 percentage points at p=0.5870 for ID 70 (m=1, n=10, alpha=2,
+scale I). At m=3, n=10 and alpha=5, 67.9% of valid p-values were at most 0.5.
+
+Selected settings
+ ID m  n alpha Scale  Size 95% interval Shape RMSE Scale RMSE Clipped
+  1 3 10  5.00     I 5.34% [5.14, 5.54]      23.6%      25.7%    0.0%
+  2 3 50  5.00     I 4.94% [4.75, 5.14]       7.8%      11.5%    0.0%
+  3 3 10  2.55     I 6.74% [6.52, 6.97]      18.7%      29.1%   27.3%
+  4 3 50  2.55     I 5.55% [5.34, 5.76]       5.8%      13.3%   29.5%
+  5 2 50  4.00     I 4.82% [4.55, 5.10]      11.5%      13.6%    0.0%
+  6 3 50  5.00  corr 5.09% [4.81, 5.38]       7.8%       9.9%    0.0%
+Size and its interval are percentages. Shape and Scale RMSE are relative errors. Clipped is the
+share of fits at either bound.
+
+Estimation stability
+At m=3 and alpha=5, increasing n from 10 to 50 changed relative shape bias from 12.4% to 2.2%
+and precision RMSE from 36.5% to 12.4%. RMSE was lower at the largest n in 24/24 complete
+matrix parameter sequences with three or more sizes. Median log-log slopes were -0.62 for shape
+and -0.50 for scale, versus -0.5 for root-n behavior. Lower clipping peaked at 41.5% (ID 79).
+Independent 95% log-Wald coverage at m=3, n=50 and alpha=5 was 93.8% for shape, 94.0% for
+scale[1,1] and 93.7% for precision[1,1].
+
+Power at the 5% level
+Among 57/64 fixed settings with a matched size check, power ranged from 4.4% (mixture_weak,
+m=3, n=25) to 100.0% (trace_fixed, m=3, n=25). Among 13/14 local settings with a matched size
+check, power ranged from 4.1% (local_corr, m=3, n=25) to 82.0% (local_scale, m=3, n=250).
+For fixed alternatives where both methods met the size margin, counts favoring Hankel-Stein /
+favoring comparator / unresolved were direct 3/22/32, laplace 6/23/28, moment 4/35/18. These
+are exploratory pointwise contrasts. After empirical size adjustment, median absolute change in
+Hankel-Stein power was 0.0 percentage points.
+
+ROBUSTNESS AND LIMITS
+Interpret these diagnostics alongside the calibration results on page 1.
+
+How often does a decision change?
+Median 5% decision changes across fully paired sensitivity settings were 0.5% at B=1999, 1.0%
+at L=512, 1.9% with a new grid and 0.1% using the fitted scale. For ID 2 the bootstrap tail
+interval straddled 5% in 2.8% of valid trials. Across 7 null settings, median full-CDF gaps
+were 4.5% with the fitted bootstrap and 1.0% with the true parameters.
+Weight beta1_mu075 achieved a held-out average power difference of 3.1 percentage points. Its
+size assessment was size inconclusive. The primary weight stays fixed. Weight selection is
+exploratory.
+
+Numerical accuracy
+All 62 preflight checks passed on each enabled backend. The largest constrained score error was
+7.3e-12. The series cancellation indicator peaked at 1e-06 (guard 1e-6). The numerical guard
+triggered a second calculation in 43,979 completed primary trials. At condition number 10^12,
+the largest relative precision discrepancy was 0.0021. There were 0 failures in all
+conditioning checks. Co-rotation changed the statistic by at most 3.7e-16.
+The score, transform and covariance checks flagged 0/72 discrepancies by Holm-adjusted normal
+approximation.
+
+Gaussian approximation and distance intervals
+On separate fixed grids at n=500, the following diagnostics use asymptotic critical values. For
+m=2, size was 4.8%, local power 31.6% (Gaussian target 33.8%) and 95% distance coverage 93.8%.
+For m=3, size was 4.8%, local power 81.8% (Gaussian target 92.5%) and 95% distance coverage
+94.8%.
+
+What does the full transform add?
+In the separate m=2 oracle-bank benchmark, directional rejection was 14.1% for the full fitted
+Stein statistic and 4.1% after orthogonal averaging. The known-shape Hankel comparator gave
+4.9%. Oracle calibration uses the true null. 0 evaluations failed, and 0 angular checks were
+flagged.
+
+Scope and reproducibility
+With dependent Wishart observations, rejection reached 46.1%. Stress results lie outside the
+independent null calibration.
+Verified 71,126/71,126 batches. Recorded 7324.30 worker-hours on 20 compute hosts. 0 batches
+issued warnings. Check null_guide.csv, power_guide.csv and fit_summary.csv for setting-specific
+results. All claims concern the finite-node implementation.

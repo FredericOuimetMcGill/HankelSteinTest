@@ -1,0 +1,2 @@
+"profile","workers","target_hours","elapsed_before_planning_s","report_and_startup_allowance_s","suggested_multiplier","applied_multiplier","at_bound","main_trials","primary_bootstrap_draws","sensitivity_trials","B","L","grids","predicted_hours","uncompressed_boot_GiB","batches","estimated_files"
+"production",1280,7,32.0050761699677,1500,5.01603765874369,4.5,TRUE,4320000,4315680000,144000,999,256,20,6.32849212897769,257.234573364258,71126,133519

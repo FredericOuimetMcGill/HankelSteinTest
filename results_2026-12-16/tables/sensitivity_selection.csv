@@ -1,0 +1,2 @@
+"status","candidate","beta_factor","mean_trace","validation_mean_power","validation_gain","gain_mcse","validation_worst_null_gap","lower_size","upper_size","null_cases","power_cases"
+"SIZE_INCONCLUSIVE","beta1_mu075",1,0.75,0.699925925925926,0.0306913580246914,0.000981576730576301,0.0202222222222222,0.0388237295596126,0.0810816580745952,7,9
