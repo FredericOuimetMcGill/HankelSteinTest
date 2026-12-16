@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # Hankel-Stein | Second Narval study | independent, paired validation
-# Submit with sbatch job_script.sh in a shared directory containing this file,
-# batchtools.slurm.tmpl and job_script.sh. No downloads or contributed R packages.
+# Submit with sbatch job_script_2.sh in a shared directory containing this file,
+# batchtools.slurm_2.tmpl and job_script_2.sh. No downloads or contributed R packages.
 # First run sources and bootstrap estimates (no runtime dependency):
 # https://github.com/FredericOuimetMcGill/HankelSteinTest/tree/b0e1abad31e6bbb1761a57e482d5480d6f2214f9
 #
@@ -17,9 +17,9 @@
 # All scientific outputs are rooted at results/hs_second. Re-submit identical
 # scripts to resume. Do not mix source versions or simultaneous writers.
 # Local end-to-end check (Linux with R and a C compiler):
-#   Rscript --vanilla simulations_Hankel_Stein.R local smoke 2
-#   Rscript --vanilla simulations_Hankel_Stein.R status smoke
-#   Rscript --vanilla simulations_Hankel_Stein.R replay smoke 5 1
+#   Rscript --vanilla simulations_Hankel_Stein_2.R local smoke 2
+#   Rscript --vanilla simulations_Hankel_Stein_2.R status smoke
+#   Rscript --vanilla simulations_Hankel_Stein_2.R replay smoke 5 1
 # For production choose the job script, never run the study on a login node.
 # The original functions through verify_engine() are also a regression oracle.
 # hs_profile() and study_grid() there refer to the original numerical checks.
@@ -3067,7 +3067,7 @@ hs2_publish <- function(tabs, out, profile, complete, note=character()) {
       paragraph(substr(z,1,245),fs=10)
     }
     heading("Recovery")
-    paragraph("Read tables/audit.csv if available, then inspect the Slurm error logs. Keep the same plan and checkpoints. Resolve the first reported failure and resubmit job_script.sh for this run. Use report-only mode only if sampling has finished.")
+    paragraph("Read tables/audit.csv if available, then inspect the Slurm error logs. Keep the same plan and checkpoints. Resolve the first reported failure and resubmit job_script_2.sh for this run. Use report-only mode only if sampling has finished.")
     small("See SUMMARY.txt for the complete run record. A successful process exit alone does not certify the scientific analysis.")
     return(saveout())
   }
@@ -3387,7 +3387,7 @@ hs2_publish <- function(tabs, out, profile, complete, note=character()) {
 # State files use a checksum over a canonical R serialization (version 2
 # expands ALTREP vectors). The temporary digest file lives on node-local TMP.
 # Storage per trial is independent of the number of bootstrap refits.
-hs2_files <- c("simulations_Hankel_Stein.R","job_script.sh","batchtools.slurm.tmpl")
+hs2_files <- c("simulations_Hankel_Stein_2.R","job_script_2.sh","batchtools.slurm_2.tmpl")
 hs2_hash <- function(x) {
   f <- tempfile("hs2-digest-")
   on.exit(unlink(f))
@@ -4171,7 +4171,7 @@ The M4 and M6 alternatives alter one off-diagonal Bartlett factor. They preserve
 
 ## Reproducibility
 
-Keep the original three scripts and the full results directory for replay or resumption. The compact data/case-*.rds files retain seeds, ranks, fitted-shape summaries and numerical diagnostics. On an allocated compute node with the same module and scripts, use Rscript --vanilla simulations_Hankel_Stein.R replay production 38 1 to regenerate the first trial of test setting 38. The code verifies the ranks against the saved record and writes the bootstrap panel. The scheduler controls the job clock. An interrupted run can resume by submitting the unchanged job_script.sh again. The original first-run GitHub directory is never needed at runtime.
+Keep the original three scripts and the full results directory for replay or resumption. The compact data/case-*.rds files retain seeds, ranks, fitted-shape summaries and numerical diagnostics. On an allocated compute node with the same module and scripts, use Rscript --vanilla simulations_Hankel_Stein_2.R replay production 38 1 to regenerate the first trial of test setting 38. The code verifies the ranks against the saved record and writes the bootstrap panel. The scheduler controls the job clock. An interrupted run can resume by submitting the unchanged job_script_2.sh again. The original first-run GitHub directory is never needed at runtime.
 )---","\n",fixed=TRUE)[[1]],file.path(stage,"METHODS.md"))
 
 
@@ -4179,7 +4179,7 @@ Keep the original three scripts and the full results directory for replay or res
 # END WORKER CODE
 hs2_main <- function(args=commandArgs(TRUE)) {
   options(warn=1)
-  if(!length(args)) stop("Submit with sbatch job_script.sh or use local smoke 2")
+  if(!length(args)) stop("Submit with sbatch job_script_2.sh or use local smoke 2")
   cmd <- args[1]
   standalone <- cmd %in% c("local","status","replay")
   profile <- if(standalone && length(args)>=2) args[2] else Sys.getenv("HS_PROFILE","production")

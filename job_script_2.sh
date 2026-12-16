@@ -16,24 +16,24 @@
 
 # Narval. Place all three files together on the shared filesystem (preferably
 # in scratch). From that directory, submit the whole study or resume it with
-#   sbatch job_script.sh
+#   sbatch job_script_2.sh
 # The same R script performs estimation, simulation, reduction and reporting.
 # Training and final evaluation are separate. Selection runs only after all
 # training ranks have finished successfully. A second benchmark times the
 # selected weights before freezing test budgets. No nested sbatch jobs.
 #
 # Optional quick integration check, with its own results/hs_second_smoke
-#   sbatch -N1 -n1 -c4 --time=00:30:00 --mem=16G --export=ALL,HS_PROFILE=smoke job_script.sh
+#   sbatch -N1 -n1 -c4 --time=00:30:00 --mem=16G --export=ALL,HS_PROFILE=smoke job_script_2.sh
 # Optional report rebuild using an existing, compatible production plan
-#   sbatch -N1 -n1 -c64 --time=04:00:00 --export=ALL,HS_REPORT_ONLY=1 job_script.sh
+#   sbatch -N1 -n1 -c64 --time=04:00:00 --export=ALL,HS_REPORT_ONLY=1 job_script_2.sh
 # To start a separate fresh experiment, choose another simple HS_RUN name.
 # Keep the default job name for Slurm's singleton dependency on resubmission.
 set -eo pipefail
 die() { printf 'hs_second: %s\n' "$*" >&2; exit 2; }
-: "${SLURM_JOB_ID:?Submit using sbatch job_script.sh}"
+: "${SLURM_JOB_ID:?Submit using sbatch job_script_2.sh}"
 : "${SLURM_SUBMIT_DIR:?Missing submission directory}"
 cd -- "$SLURM_SUBMIT_DIR"
-for required in simulations_Hankel_Stein.R batchtools.slurm.tmpl job_script.sh; do
+for required in simulations_Hankel_Stein_2.R batchtools.slurm_2.tmpl job_script_2.sh; do
     [[ -f $required && -r $required ]] || die "Cannot read $required in $PWD"
 done
 
@@ -108,7 +108,7 @@ printf 'Epoch deadlines: simulation %s, reduction %s, end %s. Report only: %s.\n
 
 host_phase() {
     printf '[%s] %s on the batch host\n' "$(date -Is)" "$1"
-    Rscript --vanilla simulations_Hankel_Stein.R "$1"
+    Rscript --vanilla simulations_Hankel_Stein_2.R "$1"
 }
 
 rank_phase() {
@@ -126,7 +126,7 @@ rank_phase() {
          --cpus-per-task="$HS_WORKERS" --cpu-bind=cores --export=ALL \
          --kill-on-bad-exit=0 --wait=0 --time="$minutes" --open-mode=append \
          --output="$out/log/%J-${phase}-%t.out" --error="$out/log/%J-${phase}-%t.err" \
-         bash batchtools.slurm.tmpl "$phase"
+         bash batchtools.slurm_2.tmpl "$phase"
 }
 
 # A preflight failure prevents work with an incompatible plan. The R phases
